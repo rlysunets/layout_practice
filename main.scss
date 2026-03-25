@@ -1,1 +1,121 @@
+$desktop-media: 1000px;
+$card-width: 200px;
+$c-light-gray: #EEEEEE;
+$c-light-white: #ffffff;
+$c-dark-red: #8B0000;
+$c-dark-blue: #2F4F4F;
+$c-black: #000000;
 
+@mixin on-desktop {
+  @media (min-width: $desktop-media) {
+    @content;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(2, $card-width);
+  justify-content: center;
+  padding: 30px 35px;
+  gap: 40px 30px;
+
+  @include on-desktop {
+    grid-template-columns: repeat(4, $card-width);
+  }
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative; 
+
+  &:hover {
+    background: $c-light-gray;
+    border-radius: 10px;
+    transform: scale(1.2);
+    z-index: 10; 
+  }
+
+  &:hover::after {
+    content: '';
+    width: 100%;
+    height: 112%;
+    background-color: $c-light-gray;
+    display: block;
+    position: absolute;
+    z-index: -1;
+    border-radius: 10px;
+    padding: 10px;
+    top: -10px;
+  }
+
+  &:hover &__extra {
+    padding-block: 10px 6px;
+    opacity: 1;
+  }
+
+  &:hover &__image {
+    border-radius: 60px;
+  }
+
+  &__photo {
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  &__image {
+    display: flex;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 50%;
+    transition: border-radius 1s;
+  }
+
+  &__rank {
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    right: 10px;
+    top: calc(50% - 16px);
+    background-color: $c-light-white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    color: $c-dark-red;
+  }
+
+  &__name {
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: $c-dark-blue;
+  }
+
+  &__extra {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    position: absolute; 
+    left: 0;
+    right: 0;
+    opacity: 0;
+    color: $c-black;
+    background: $c-light-gray;
+    border-radius: 0 0 10px 10px;
+    width: 100%;
+  }
+}
